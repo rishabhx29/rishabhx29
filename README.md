@@ -49,12 +49,13 @@ I only take pull requests against projects I would happily use myself. The table
 | Upstream project | What it is | Merged PRs |
 | --- | --- | --- |
 | <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fmantinedev%2Fmantine" target="_blank" rel="noopener">Mantine</a> | React component library, 32k stars | 7 |
-| <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fpingdotgg%2Ft3code" target="_blank" rel="noopener">T3 Code</a> | Theo Browne's AI coding agent | 4 |
+| <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fpingdotgg%2Ft3code" target="_blank" rel="noopener">T3 Code</a> | Theo Browne's AI coding agent | 5 |
 <!-- OSS:END -->
 
 ### Recently merged
 
 <!-- PRS:START -->
+- <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fpingdotgg%2Ft3code%2Fpull%2F40075" target="_blank" rel="noopener">#40075</a> fix(claude): keep truncated request, error, and snippet text valid Unicode <sub>T3 Code &middot; 21 Nov 2026</sub>
 - <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fmantinedev%2Fmantine%2Fpull%2F9404" target="_blank" rel="noopener">#9404</a> \[@mantine/hooks\] use-disclosure: Fix onOpen/onClose firing multiple times in StrictMode <sub>Mantine &middot; 15 Nov 2026</sub>
 - <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fmantinedev%2Fmantine%2Fpull%2F9393" target="_blank" rel="noopener">#9393</a> \[@mantine/core\] Combobox: Fix empty group labels rendered when search filters out all group items <sub>Mantine &middot; 15 Nov 2026</sub>
 - <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fmantinedev%2Fmantine%2Fpull%2F9388" target="_blank" rel="noopener">#9388</a> \[@mantine/dates\] TimePicker: Sync fields and hidden input with clamped value on paste <sub>Mantine &middot; 15 Nov 2026</sub>
@@ -64,7 +65,6 @@ I only take pull requests against projects I would happily use myself. The table
 - <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fmantinedev%2Fmantine%2Fpull%2F9365" target="_blank" rel="noopener">#9365</a> \[@mantine/charts\] BarChart: Fix waterfall type mutating the data prop <sub>Mantine &middot; 04 Nov 2026</sub>
 - <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fmantinedev%2Fmantine%2Fpull%2F9359" target="_blank" rel="noopener">#9359</a> \[@mantine/core\] Combobox: Fix hidden input dropping falsy values <sub>Mantine &middot; 04 Nov 2026</sub>
 - <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fpingdotgg%2Ft3code%2Fpull%2F28529" target="_blank" rel="noopener">#28529</a> fix(tailscale): escalate hung serve commands to SIGKILL <sub>T3 Code &middot; 03 Nov 2026</sub>
-- <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Fpingdotgg%2Ft3code%2Fpull%2F24772" target="_blank" rel="noopener">#24772</a> fix(forgejo): merged and closed pull request lists only return their own rows <sub>T3 Code &middot; 01 Nov 2026</sub>
 <!-- PRS:END -->
 
 ## Featured work
@@ -118,7 +118,7 @@ I only take pull requests against projects I would happily use myself. The table
 <!-- STATS:START -->
 | Public repos | Stars | Merged PRs | Upstream projects | Followers |
 | --- | --- | --- | --- | --- |
-| 51 | 67 | 35 | 2 | 10 |
+| 51 | 67 | 39 | 2 | 10 |
 <!-- STATS:END -->
 
 ## Elsewhere
