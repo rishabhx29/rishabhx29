@@ -118,7 +118,7 @@ I only take pull requests against projects I would happily use myself. The table
 <!-- STATS:START -->
 | Public repos | Stars | Merged PRs | Upstream projects | Followers |
 | --- | --- | --- | --- | --- |
-| 57 | 81 | 53 | 2 | 11 |
+| 57 | 81 | 54 | 2 | 11 |
 <!-- STATS:END -->
 
 ## Elsewhere
