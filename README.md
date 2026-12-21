@@ -74,7 +74,7 @@ I only take pull requests against projects I would happily use myself. The table
 | --- | --- | --- | --- |
 | <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Frishabhx29%2Ftessera" target="_blank" rel="noopener">tessera</a> | Local-first search engine that OCRs and embeds every image on your machine | Rust, Tauri, ONNX Runtime, SQLite | 1 |
 | <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Frishabhx29%2Fedgemem" target="_blank" rel="noopener">edgemem</a> | Disagreement-durable edge memory engine, where a claim is an assertion and never an overwritten fact | Python, Qdrant Edge, WebSockets | 1 |
-| <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Frishabhx29%2FTraceon" target="_blank" rel="noopener">Traceon</a> | Codebase analyzer that parses full ASTs and renders interactive dependency graphs | Next.js, TypeScript, React Flow, MongoDB | 10 |
+| <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Frishabhx29%2FTraceon" target="_blank" rel="noopener">Traceon</a> | Codebase analyzer that parses full ASTs and renders interactive dependency graphs | Next.js, TypeScript, React Flow, MongoDB | 11 |
 | <a href="https://www.rishabhx29.me/go.html?u=https%3A%2F%2Fgithub.com%2Frishabhx29%2Fvelokey" target="_blank" rel="noopener">velokey</a> | Real-time multiplayer typing races over WebSockets, with server-side anti-cheat | Next.js, TypeScript, PartyKit, Web Audio | 1 |
 <!-- PROJECTS:END -->
 
@@ -118,7 +118,7 @@ I only take pull requests against projects I would happily use myself. The table
 <!-- STATS:START -->
 | Public repos | Stars | Merged PRs | Upstream projects | Followers |
 | --- | --- | --- | --- | --- |
-| 57 | 81 | 54 | 2 | 11 |
+| 57 | 82 | 54 | 2 | 12 |
 <!-- STATS:END -->
 
 ## Elsewhere
