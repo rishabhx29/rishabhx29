@@ -69,9 +69,5 @@
 ## Toolbelt
 
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://skillicons.dev/icons?i=rust,ts,python,cpp,kotlin,react,nextjs,tauri,electron,nodejs,fastapi,django,postgres,mongodb,sqlite,redis,aws,docker,kubernetes,githubactions&perline=10&theme=dark" />
-    <source media="(prefers-color-scheme: light)" srcset="https://skillicons.dev/icons?i=rust,ts,python,cpp,kotlin,react,nextjs,tauri,electron,nodejs,fastapi,django,postgres,mongodb,sqlite,redis,aws,docker,kubernetes,githubactions&perline=10&theme=light" />
-    <img src="https://skillicons.dev/icons?i=rust,ts,python,cpp,kotlin,react,nextjs,tauri,electron,nodejs,fastapi,django,postgres,mongodb,sqlite,redis,aws,docker,kubernetes,githubactions&perline=10&theme=dark" alt="Tech stack" />
-  </picture>
+  <img src="https://skillicons.dev/icons?i=rust,ts,python,cpp,kotlin,react,nextjs,tauri,electron,nodejs,fastapi,django,postgres,mongodb,sqlite,redis,aws,docker,kubernetes,githubactions&perline=10&theme=dark" alt="Tech stack" />
 </p>
