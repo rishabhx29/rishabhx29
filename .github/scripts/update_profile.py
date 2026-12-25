@@ -1,14 +1,12 @@
 #!/usr/bin/env python3
 """Refresh the generated blocks in the GitHub profile README.
 
-The README carries four generated sections, each fenced by HTML comment
-markers. This script rewrites the contents between the markers so the page
-stays accurate without a human editing it:
+The README carries two generated sections, each fenced by HTML comment markers.
+This script rewrites the contents between the markers so the page stays
+accurate without a human editing it:
 
     <!-- PROJECTS:START --> ... <!-- PROJECTS:END -->
     <!-- OSS:START -->      ... <!-- OSS:END -->
-    <!-- PRS:START -->      ... <!-- PRS:END -->
-    <!-- STATS:START -->    ... <!-- STATS:END -->
 
 Everything outside the markers is hand-written prose and is never touched.
 
@@ -32,7 +30,6 @@ import time
 import urllib.error
 import urllib.parse
 import urllib.request
-from datetime import datetime, timezone
 
 USER = os.environ.get("GH_USER", "rishabhx29")
 TOKEN = os.environ.get("GITHUB_TOKEN", "")
@@ -47,23 +44,23 @@ README = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "R
 FEATURED = [
     {
         "repo": "tessera",
-        "blurb": "Local-first search engine that OCRs and embeds every image on your machine",
-        "stack": "Rust, Tauri, ONNX Runtime, SQLite",
+        "blurb": "Offline search for images and docs via OCR + SigLIP.",
+        "stack": "Rust · Tauri · ONNX · SQLite",
     },
     {
-        "repo": "edgemem",
-        "blurb": "Disagreement-durable edge memory engine, where a claim is an assertion and never an overwritten fact",
-        "stack": "Python, Qdrant Edge, WebSockets",
+        "repo": "todoke",
+        "blurb": "Cross-platform LAN file sharing with BLAKE3 receipts.",
+        "stack": "Rust · Tauri · Svelte · TypeScript",
     },
     {
         "repo": "Traceon",
-        "blurb": "Codebase analyzer that parses full ASTs and renders interactive dependency graphs",
-        "stack": "Next.js, TypeScript, React Flow, MongoDB",
+        "blurb": "AST codebase analyzer with interactive dependency graphs.",
+        "stack": "Next.js · TypeScript · React Flow",
     },
     {
         "repo": "velokey",
-        "blurb": "Real-time multiplayer typing races over WebSockets, with server-side anti-cheat",
-        "stack": "Next.js, TypeScript, PartyKit, Web Audio",
+        "blurb": "Real-time multiplayer typing races with server anti-cheat.",
+        "stack": "Next.js · TypeScript · PartyKit",
     },
 ]
 
@@ -73,22 +70,24 @@ WATCHED = [
     {
         "repo": "mantinedev/mantine",
         "label": "Mantine",
-        "note": "React component library, 32k stars",
+        "note": "React component library",
     },
     {
         "repo": "pingdotgg/t3code",
         "label": "T3 Code",
-        "note": "Theo Browne's AI coding agent",
+        "note": "Open-source AI coding agent",
+    },
+    {
+        "repo": "celery/celery",
+        "label": "Celery",
+        "note": "Distributed task queue for Python",
+    },
+    {
+        "repo": "metacall/metassr",
+        "label": "MetaSSR",
+        "note": "Rust &amp; MetaCall SSR framework",
     },
 ]
-
-RECENT_PRS = 10
-
-# GitHub strips target="_blank" from README links, so a link cannot be forced
-# to open in a new tab from the README itself. Every link is routed through
-# this interstitial instead: it opens the destination in a new tab and then
-# sends the reader back to the profile.
-LINK_BASE = "https://www.rishabhx29.me/go.html"
 
 
 # ---------------------------------------------------------------------------
@@ -140,27 +139,11 @@ def repo_stats(owner: str, repo: str) -> dict | None:
     return api_get(f"/repos/{owner}/{repo}")
 
 
-def search_prs(query: str, per_page: int = 30) -> dict | None:
-    return api_get("/search/issues", {"q": query, "per_page": per_page, "sort": "updated", "order": "desc"})
-
-
 def merged_pr_count(query: str) -> int:
-    result = search_prs(query, per_page=1)
+    result = api_get("/search/issues", {"q": query, "per_page": 1})
     if not isinstance(result, dict):
         return -1
     return int(result.get("total_count", -1))
-
-
-def all_public_repos(user: str) -> list[dict]:
-    repos: list[dict] = []
-    for page in range(1, 6):
-        batch = api_get(f"/users/{user}/repos", {"per_page": 100, "page": page, "type": "owner"})
-        if not isinstance(batch, list) or not batch:
-            break
-        repos.extend(batch)
-        if len(batch) < 100:
-            break
-    return repos
 
 
 # ---------------------------------------------------------------------------
@@ -168,36 +151,27 @@ def all_public_repos(user: str) -> list[dict]:
 # ---------------------------------------------------------------------------
 
 
-def link(url: str, text: str) -> str:
-    """An anchor that opens its destination in a new tab.
-
-    GitHub removes target="_blank" when it renders a README, so the link
-    points at the interstitial on the portfolio site. That page opens the
-    real destination in a new tab and then returns the reader to the profile.
-    """
-    dest = urllib.parse.quote(url, safe="")
-    return f'<a href="{LINK_BASE}?u={dest}" target="_blank" rel="noopener">{text}</a>'
-
-
 def render_projects(user: str) -> str | None:
-    rows = []
+    """Render the four featured projects as side-by-side HTML table cards."""
+    cells = []
     for entry in FEATURED:
         stats = repo_stats(user, entry["repo"])
         if stats is None:
             return None
         stars = stats.get("stargazers_count", 0)
         url = f"https://github.com/{user}/{entry['repo']}"
-        rows.append(
-            f'| {link(url, entry["repo"])} '
-            f'| {entry["blurb"]} '
-            f'| {entry["stack"]} '
-            f'| {stars} |'
+        cells.append(
+            f'    <td width="25%" valign="top">\n'
+            f'      <strong><a href="{url}">{entry["repo"]}</a></strong> &nbsp;<sub>★ {stars}</sub><br /><br />\n'
+            f'      {entry["blurb"]}<br /><br />\n'
+            f'      <sub>{entry["stack"]}</sub>\n'
+            f'    </td>'
         )
-    header = "| Project | What it does | Stack | Stars |\n| --- | --- | --- | --- |"
-    return header + "\n" + "\n".join(rows)
+    return "<table>\n  <tr>\n" + "\n".join(cells) + "\n  </tr>\n</table>"
 
 
 def render_oss(user: str) -> str | None:
+    """Render the upstream open-source contributions summary table."""
     rows = []
     for entry in WATCHED:
         count = merged_pr_count(f"author:{user} type:pr is:merged repo:{entry['repo']}")
@@ -205,72 +179,12 @@ def render_oss(user: str) -> str | None:
             return None
         url = f"https://github.com/{entry['repo']}"
         rows.append(
-            f'| {link(url, entry["label"])} '
+            f'| [{entry["label"]}]({url}) '
             f'| {entry["note"]} '
             f'| {count} |'
         )
     header = "| Upstream project | What it is | Merged PRs |\n| --- | --- | --- |"
     return header + "\n" + "\n".join(rows)
-
-
-def render_recent_prs(user: str) -> str | None:
-    collected: list[dict] = []
-    for entry in WATCHED:
-        result = search_prs(f"author:{user} type:pr is:merged repo:{entry['repo']}", per_page=RECENT_PRS)
-        if not isinstance(result, dict):
-            return None
-        for item in result.get("items", []):
-            merged_at = (item.get("pull_request") or {}).get("merged_at")
-            if not merged_at:
-                continue
-            collected.append(
-                {
-                    "number": item.get("number"),
-                    "title": item.get("title", "").strip(),
-                    "url": item.get("html_url", ""),
-                    "repo": entry["repo"],
-                    "label": entry["label"],
-                    "merged_at": merged_at,
-                }
-            )
-
-    if not collected:
-        return "_No merged pull requests yet, this section updates itself._"
-
-    collected.sort(key=lambda pr: pr["merged_at"], reverse=True)
-    lines = []
-    for pr in collected[:RECENT_PRS]:
-        when = datetime.fromisoformat(pr["merged_at"].replace("Z", "+00:00")).astimezone(timezone.utc)
-        stamp = when.strftime("%d %b %Y")
-        title = pr["title"].replace("|", "\\|").replace("[", "\\[").replace("]", "\\]")
-        lines.append(
-            f'- {link(pr["url"], "#" + str(pr["number"]))} {title} '
-            f'<sub>{pr["label"]} &middot; {stamp}</sub>'
-        )
-    return "\n".join(lines)
-
-
-def render_stats(user: str) -> str | None:
-    profile = api_get(f"/users/{user}")
-    if not isinstance(profile, dict):
-        return None
-
-    repos = all_public_repos(user)
-    if not repos:
-        return None
-    stars = sum(repo.get("stargazers_count", 0) for repo in repos)
-    merged = merged_pr_count(f"author:{user} type:pr is:merged")
-    upstream = len(WATCHED)
-
-    header = (
-        "| Public repos | Stars | Merged PRs | Upstream projects | Followers |\n"
-        "| --- | --- | --- | --- | --- |"
-    )
-    row = (
-        f"| {len(repos)} | {stars} | {merged} | {upstream} "
-        f"| {profile.get('followers', 0)} |"
-    )
-    return header + "\n" + row
 
 
 # ---------------------------------------------------------------------------
@@ -280,8 +194,6 @@ def render_stats(user: str) -> str | None:
 BLOCKS = {
     "PROJECTS": render_projects,
     "OSS": render_oss,
-    "PRS": render_recent_prs,
-    "STATS": render_stats,
 }
 
 
